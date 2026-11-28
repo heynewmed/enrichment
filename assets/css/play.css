@@ -1,0 +1,80 @@
+/* =========================================================
+   PLAY LAYER (uji coba) — pasir pixel, jam pasir, mata, kuis
+   Untuk mematikan: hapus <link play.css> dan <script play.js>
+   di index.html. Tidak ada bagian lain yang bergantung pada file ini.
+   ========================================================= */
+
+/* ---------- hero pixel sand ---------- */
+.sand{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;image-rendering:pixelated}
+.hero>.hero__grid{position:relative;z-index:1}
+.hero>.hero__head{position:relative;z-index:2}
+
+.play-hint{position:absolute;left:-4%;top:6%;z-index:3;display:flex;align-items:center;gap:8px;background:var(--white);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:6px 12px 6px 8px;font-weight:700;font-size:.82rem;box-shadow:4px 4px 0 var(--ink);transform:rotate(-6deg);pointer-events:none;transition:opacity .5s,transform .5s var(--ease);animation:hintBob 2.6s ease-in-out infinite}
+.play-hint i{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--g500);display:grid;place-items:center;font-size:.8rem}
+.play-hint.is-gone{opacity:0;transform:rotate(-6deg) translateY(-10px)}
+@keyframes hintBob{50%{translate:0 -6px}}
+.sand-tip{display:flex;align-items:center;gap:18px;padding-left:2px;margin:14px 0 0;font-size:.85rem;font-weight:600;opacity:.8}
+.sand-tip::before{content:"";width:10px;height:10px;background:var(--ink);box-shadow:12px -6px 0 -2px var(--ink),6px -12px 0 -3px var(--ink)}
+
+/* ---------- eye ---------- */
+#heroArt .lens{cursor:pointer}
+.lid{transform-box:view-box;transform-origin:200px 200px}
+.lid.blink{animation:blink .38s ease-in-out}
+@keyframes blink{0%,100%{transform:scaleY(1)}45%,55%{transform:scaleY(.06)}}
+.lens.poke{animation:poke .4s var(--ease)}
+@keyframes poke{40%{transform:scale(.96) rotate(-2deg)}}
+
+.play-toast{position:fixed;left:50%;bottom:24px;z-index:85;transform:translate(-50%,140%);background:var(--ink);color:var(--white);border:2px solid var(--g500);border-radius:18px;padding:12px 14px 12px 16px;display:flex;align-items:center;gap:14px;max-width:min(520px,92vw);box-shadow:8px 8px 0 var(--g500);transition:transform .6s var(--ease)}
+.play-toast.is-on{transform:translate(-50%,0)}
+.play-toast b{font-family:var(--display);font-weight:900;font-size:1.35rem;text-transform:uppercase;color:var(--g500);line-height:1;display:block}
+.play-toast span{font-size:.9rem}
+.play-toast a{flex:none;background:var(--g500);color:var(--ink);text-decoration:none;font-weight:800;font-size:.85rem;padding:8px 12px;border-radius:99px}
+.play-toast button{flex:none;background:none;border:0;color:var(--g200);font-size:1rem}
+
+/* ---------- hourglass in countdown ---------- */
+.cd-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+.hg{position:relative;width:62px;align-self:stretch;border:0;background:rgba(0,255,0,.08);border-radius:14px;padding:6px 6px 22px;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.hg:hover{background:rgba(0,255,0,.16)}
+.hg canvas{width:42px;height:76px;image-rendering:pixelated;transition:transform .7s var(--ease-in-out)}
+.hg canvas.flip{transform:rotate(180deg)}
+.hg small{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:.58rem;font-weight:700;letter-spacing:.16em;color:var(--g300);text-transform:uppercase}
+
+/* ---------- quiz ---------- */
+.quiz{margin-top:clamp(30px,4vw,50px);background:var(--ink);color:var(--white);border-radius:30px;padding:clamp(22px,3.4vw,40px);position:relative;overflow:hidden;box-shadow:10px 10px 0 var(--g900)}
+.quiz__top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.quiz__tag{display:inline-flex;align-items:center;gap:8px;background:var(--g500);color:var(--ink);font-weight:800;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.quiz__dots{display:flex;gap:6px}
+.quiz__dots i{width:34px;height:8px;border-radius:99px;background:rgba(255,255,255,.18);transition:background .3s}
+.quiz__dots i.on{background:var(--g500)}
+.quiz__q{font-family:var(--display);font-weight:900;font-size:clamp(1.9rem,4.4vw,3.4rem);line-height:.95;text-transform:uppercase;margin:0 0 22px;max-width:22ch}
+.quiz__q small{display:block;font-family:var(--body);font-weight:700;font-size:.8rem;letter-spacing:.2em;color:var(--g300);margin-bottom:10px}
+.quiz__opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.quiz__opt{text-align:left;background:rgba(255,255,255,.06);border:2px solid rgba(0,255,0,.4);color:var(--white);border-radius:16px;padding:14px 16px;font-weight:600;font-size:1rem;line-height:1.3;display:flex;gap:12px;align-items:center;transition:background .2s,color .2s,transform .3s var(--ease),border-color .2s}
+.quiz__opt span{flex:none;width:30px;height:30px;border-radius:9px;background:var(--g500);color:var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:900}
+.quiz__opt:hover,.quiz__opt:focus-visible{background:var(--g500);color:var(--ink);border-color:var(--g500);transform:translateY(-3px)}
+.quiz__opt:hover span{background:var(--ink);color:var(--g500)}
+.quiz__stage{animation:rise .5s var(--ease)}
+.quiz__res{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:6px 0 16px}
+.quiz__card{background:var(--g500);color:var(--ink);border-radius:20px;padding:18px;display:grid;gap:8px;align-content:start;text-decoration:none;position:relative;transition:transform .3s var(--ease)}
+.quiz__card:hover{transform:translateY(-4px) rotate(-1deg)}
+.quiz__card .n{font-family:var(--display);font-weight:900;font-size:3.2rem;line-height:.8;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.quiz__card b{font-family:var(--display);font-weight:900;font-size:1.7rem;text-transform:uppercase;line-height:1}
+.quiz__card p{margin:0;font-size:.92rem}
+.quiz__card em{font-style:normal;font-weight:800;font-size:.85rem}
+.quiz__card.alt{background:var(--white)}
+.quiz__badge{position:absolute;top:14px;right:14px;background:var(--ink);color:var(--g500);font-weight:800;font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;border-radius:99px}
+.quiz__notes{display:grid;gap:8px;margin-bottom:16px}
+.quiz__notes p{margin:0;font-size:.92rem;color:var(--g100);display:flex;gap:10px}
+.quiz__notes p::before{content:"";flex:none;width:10px;height:10px;margin-top:.45em;background:var(--g500);transform:rotate(45deg)}
+.quiz__again{background:none;border:2px solid var(--g500);color:var(--g500);border-radius:99px;padding:10px 18px;font-family:var(--display);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.quiz__again:hover{background:var(--g500);color:var(--ink)}
+.quiz__px{position:absolute;right:-10px;top:-10px;width:120px;height:120px;pointer-events:none;opacity:.9}
+.quiz__px i{position:absolute;background:var(--g500)}
+
+@media (max-width:720px){
+  .play-hint{left:0;top:-6%;font-size:.75rem}
+  .hg{width:50px;padding:4px 4px 18px}
+  .hg canvas{width:34px;height:61px}
+  .hg small{font-size:.5rem;letter-spacing:.08em}
+  .quiz__opts{grid-template-columns:1fr}
+}
