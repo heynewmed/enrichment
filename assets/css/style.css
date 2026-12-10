@@ -692,3 +692,5 @@ body.is-locked .wa-float{opacity:0;pointer-events:none}
 }
 
 @media (max-width:1180px) and (min-width:721px){.combos{grid-template-columns:1fr 1fr 1fr}.combo__or{display:none}}
+/* kontak WhatsApp: label ringkas di HP */
+@media (max-width:720px){.contact-pill i{font-size:0}.contact-pill i::after{content:"\2192";font-size:1.3rem}}
